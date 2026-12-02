@@ -1,0 +1,22 @@
+{
+  "name": "claude-starter-kit",
+  "owner": { "name": "MdHashim1011" },
+  "metadata": {
+    "description": "A curated, credit-aware starter kit for Claude Code: preflight, routing, combined design/build/security/writing skills, and the MdH Advanced Humanizer.",
+    "version": "0.6.0"
+  },
+  "plugins": [
+    {
+      "name": "starter-kit",
+      "source": "./plugins/starter-kit",
+      "description": "Preflight, task routing, and combined design, build, security and writing skills, each loaded only when its task needs it.",
+      "version": "0.6.0"
+    },
+    {
+      "name": "mdh-advanced-humanizer",
+      "source": "./plugins/mdh-advanced-humanizer",
+      "description": "Natural, specific writing that keeps every fact, citation and the writer's voice.",
+      "version": "2.22.0"
+    }
+  ]
+}

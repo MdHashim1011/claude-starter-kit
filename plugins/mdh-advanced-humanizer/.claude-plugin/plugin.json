@@ -1,0 +1,8 @@
+{
+  "name": "mdh-advanced-humanizer",
+  "description": "Writes and rewrites any text so it reads like a careful person wrote it for one reader, keeping every fact, number, citation and the writer's voice. Promises no detector result.",
+  "version": "2.22.0",
+  "author": { "name": "MdHashim1011" },
+  "license": "MIT",
+  "keywords": ["writing", "humanizer", "academic", "editing", "citations"]
+}

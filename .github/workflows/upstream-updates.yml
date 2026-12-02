@@ -1,0 +1,39 @@
+name: Upstream updates
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"   # every Monday 06:00 UTC
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - name: Check pinned upstreams
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python -I tools/check_updates.py --json updates.json
+      - name: Open or update the tracking issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          need=$(python -I -c "import json;print(sum(r['status'] in ('NEW RELEASE','NEW COMMITS','MISSING') for r in json.load(open('updates.json'))['items']))")
+          title="Upstream updates to review"
+          num=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number')
+          if [ "$need" -eq 0 ]; then
+            if [ -n "$num" ]; then gh issue close "$num" --comment "All pins are current."; fi
+            exit 0
+          fi
+          if [ -n "$num" ]; then
+            gh issue edit "$num" --body-file UPDATES.md
+          else
+            gh issue create --title "$title" --body-file UPDATES.md
+          fi

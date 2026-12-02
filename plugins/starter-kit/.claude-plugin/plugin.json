@@ -1,0 +1,8 @@
+{
+  "name": "starter-kit",
+  "description": "Preflight, task routing, and combined design, build, security and writing skills, each loaded only when its task needs it.",
+  "version": "0.6.0",
+  "author": { "name": "MdHashim1011" },
+  "license": "MIT",
+  "keywords": ["skills", "preflight", "routing", "design", "security", "writing", "guide"]
+}

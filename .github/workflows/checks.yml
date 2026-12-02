@@ -1,0 +1,43 @@
+name: Checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - name: JSON files parse and versions match
+        run: |
+          python -I - <<'EOF'
+          import json, pathlib, sys
+          for p in pathlib.Path(".").rglob("*.json"):
+              json.loads(p.read_text(encoding="utf-8"))
+          m = json.loads(pathlib.Path(".claude-plugin/marketplace.json").read_text(encoding="utf-8"))
+          bad = []
+          for entry in m["plugins"]:
+              pj = pathlib.Path(entry["source"]) / ".claude-plugin" / "plugin.json"
+              v = json.loads(pj.read_text(encoding="utf-8")).get("version")
+              if v != entry["version"]:
+                  bad.append(f"{entry['name']}: marketplace {entry['version']} vs plugin.json {v}")
+          print("\n".join(bad) or "versions match")
+          sys.exit(1 if bad else 0)
+          EOF
+      - name: Python scripts compile
+        run: python -I -m compileall -q plugins tools tests
+      - name: Unit tests
+        run: python -I tests/test_kit.py -v
+      - name: No hidden characters in Markdown
+        run: python -I plugins/starter-kit/skills/kit-writing/scripts/text_hygiene.py scan $(git ls-files '*.md' ':!plugins/mdh-advanced-humanizer')
+      - name: Catalog is up to date
+        run: |
+          python -I tools/build_catalog.py
+          git diff --exit-code -- CATALOG.md catalog.json
