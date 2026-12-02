@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.1 (2 December 2026)
+
+- The context gauge now counts how much a chat has grown since its first reply, not its total size. The first reply already carries the fixed setup (system prompt, skills, plugins and MCP instructions), which was 88K tokens on one test laptop, so the old count warned from the second message. After a compaction, the count starts again from the next reply.
+- `KIT_WARN_TOKENS` and `KIT_HANDOFF_TOKENS` now mean growth since the first reply. The defaults stay at 100K and 130K. When the window is known (`KIT_CONTEXT_WINDOW`, a `[1m]` model, or a chat already past 200K tokens), the handoff also stays below 75% of it.
+- The gauge line shows both numbers, for example `chat grew 38K tokens since its first reply; 127K in total`.
+- Fixed: after an error or an interrupt, Claude Code writes a reply that reports zero tokens, and the gauge read the chat as empty. Those replies are now skipped.
+- Unit tests: 22, up from 16.
+
 ## 0.6.0 (2 December 2026, first public release)
 
 - Context gauge and handoff: hooks show the context level on every message, keep `.claude/handoff/HANDOFF.md` current, hand off before compaction, and let a new chat pick up the handoff automatically. Optional strict mode blocks automatic compaction.

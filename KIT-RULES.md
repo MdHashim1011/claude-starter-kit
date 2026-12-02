@@ -1,4 +1,4 @@
-<!-- claude-starter-kit rules v0.6.0 (begin) -->
+<!-- claude-starter-kit rules v0.6.1 (begin) -->
 # Claude Starter Kit rules
 
 Use the right skill at the right stage, and only then. Pick the cheapest path that still gives a high-quality result. If a lead below is not installed, use the fallback in brackets; never install anything without asking.

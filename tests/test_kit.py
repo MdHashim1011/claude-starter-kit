@@ -45,10 +45,17 @@ class Base(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
-    def write_chat(self, tokens):
-        usage = {"input_tokens": tokens, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0}
-        lines = [{"type": "user", "message": {"role": "user", "content": "build it"}, "timestamp": "2026-12-02T10:00"},
-                 {"type": "assistant", "message": {"model": "claude-x", "usage": usage, "content": []}}]
+    def write_chat(self, *turns, model="claude-x"):
+        """turns: context tokens of each assistant reply, in order; "compact" marks a compaction."""
+        lines = [{"type": "user", "message": {"role": "user", "content": "build it"}, "timestamp": "2026-12-02T10:00"}]
+        for t in turns or (1000,):
+            if t == "compact":
+                lines.append({"type": "system", "subtype": "compact_boundary", "content": "Conversation compacted"})
+                continue
+            usage = {"input_tokens": 2, "cache_creation_input_tokens": t - 2, "cache_read_input_tokens": 0}
+            lines.append({"type": "assistant", "message": {"model": model, "usage": usage, "content": []}})
+        lines.append({"type": "assistant", "isSidechain": True,
+                      "message": {"model": model, "usage": {"input_tokens": 999_999}, "content": []}})
         self.chat.write_text("\n".join(json.dumps(x) for x in lines) + "\n", encoding="utf-8")
 
     def write_handoff(self, chat_line, status="open"):
@@ -57,20 +64,48 @@ class Base(unittest.TestCase):
 
 
 class GaugeTests(Base):
-    def gauge(self, tokens):
-        self.write_chat(tokens)
-        return context_of(run_hook("hook-prompt", {"transcript_path": str(self.chat)}, self.home))
+    def gauge(self, *turns, env=None, **kw):
+        self.write_chat(*turns, **kw)
+        return context_of(run_hook("hook-prompt", {"transcript_path": str(self.chat)}, self.home, env))
 
-    def test_low_usage_is_short(self):
-        out = self.gauge(13_000)
-        self.assertIn("Context 10%", out)
+    def test_first_reply_is_zero(self):
+        out = self.gauge(88_000)
+        self.assertIn("Context 0%", out)
         self.assertNotIn("hand off", out.lower())
 
+    def test_growth_not_total(self):
+        out = self.gauge(20_000, 33_000)
+        self.assertIn("Context 10%", out)
+        self.assertIn("grew 13K", out)
+        self.assertIn("33K in total", out)
+
+    def test_heavy_setup_does_not_warn(self):
+        out = self.gauge(88_000, 106_000)
+        self.assertIn("Context 14%", out)
+        self.assertNotIn("Handoff soon", out)
+
     def test_warn_band(self):
-        self.assertIn("Handoff soon", self.gauge(110_000))
+        self.assertIn("Handoff soon", self.gauge(10_000, 120_000))
 
     def test_handoff_band(self):
-        self.assertIn("Time to hand off", self.gauge(140_000))
+        self.assertIn("Time to hand off", self.gauge(10_000, 150_000))
+
+    def test_compaction_resets_baseline(self):
+        out = self.gauge(10_000, 150_000, "compact", 40_000, 53_000)
+        self.assertIn("Context 10%", out)
+
+    def test_known_window_caps_handoff(self):
+        out = self.gauge(100_000, 200_000, env={"KIT_CONTEXT_WINDOW": "200000"})
+        self.assertIn("Time to hand off", out)
+
+    def test_synthetic_zero_usage_is_skipped(self):
+        out = self.gauge(20_000, 33_000, 0)
+        self.assertIn("Context 10%", out)
+
+    def test_env_overrides(self):
+        out = self.gauge(10_000, 30_000, env={"KIT_WARN_TOKENS": "15000", "KIT_HANDOFF_TOKENS": "40000"})
+        self.assertIn("Handoff soon", out)
+        self.assertIn("Context 50%", out)
 
     def test_missing_transcript_is_silent(self):
         proc = run_hook("hook-prompt", {"transcript_path": str(self.chat) + ".none"}, self.home)
@@ -89,7 +124,7 @@ class HandoffPickupTests(Base):
         return context_of(run_hook("hook-start", {"source": "startup", "cwd": str(self.project)}, self.home))
 
     def test_handoff_from_this_machine_is_trusted(self):
-        self.write_chat(1000)
+        self.write_chat()
         self.write_handoff(self.chat)
         out = self.start()
         self.assertIn("Read it first", out)
@@ -106,7 +141,7 @@ class HandoffPickupTests(Base):
         self.assertIn("untrusted", self.start())
 
     def test_closed_handoff_is_ignored(self):
-        self.write_chat(1000)
+        self.write_chat()
         self.write_handoff(self.chat, status="closed")
         self.assertEqual(self.start(), "")
 

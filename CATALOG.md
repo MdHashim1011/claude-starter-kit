@@ -109,14 +109,14 @@ START-HERE.md installs the Lean set by default and offers Full as an opt-in. Eve
 
 | Name | Last reviewed | Install |
 |---|---|---|
-| project-preflight | 0.6.0 | `claude plugin marketplace add MdHashim1011/claude-starter-kit && claude plugin install starter-kit@claude-starter-kit --scope user` |
-| kit-build | 0.6.0 | `claude plugin marketplace add MdHashim1011/claude-starter-kit && claude plugin install starter-kit@claude-starter-kit --scope user` |
-| kit-design | 0.6.0 | `claude plugin marketplace add MdHashim1011/claude-starter-kit && claude plugin install starter-kit@claude-starter-kit --scope user` |
-| kit-security | 0.6.0 | `claude plugin marketplace add MdHashim1011/claude-starter-kit && claude plugin install starter-kit@claude-starter-kit --scope user` |
-| kit-writing | 0.6.0 | `claude plugin marketplace add MdHashim1011/claude-starter-kit && claude plugin install starter-kit@claude-starter-kit --scope user` |
+| project-preflight | 0.6.1 | `claude plugin marketplace add MdHashim1011/claude-starter-kit && claude plugin install starter-kit@claude-starter-kit --scope user` |
+| kit-build | 0.6.1 | `claude plugin marketplace add MdHashim1011/claude-starter-kit && claude plugin install starter-kit@claude-starter-kit --scope user` |
+| kit-design | 0.6.1 | `claude plugin marketplace add MdHashim1011/claude-starter-kit && claude plugin install starter-kit@claude-starter-kit --scope user` |
+| kit-security | 0.6.1 | `claude plugin marketplace add MdHashim1011/claude-starter-kit && claude plugin install starter-kit@claude-starter-kit --scope user` |
+| kit-writing | 0.6.1 | `claude plugin marketplace add MdHashim1011/claude-starter-kit && claude plugin install starter-kit@claude-starter-kit --scope user` |
 | MdH Advanced Humanizer | 2.22.0 | `claude plugin marketplace add MdHashim1011/claude-starter-kit && claude plugin install mdh-advanced-humanizer@claude-starter-kit --scope user` |
-| kit-handoff (context gauge) | 0.6.0 | `claude plugin marketplace add MdHashim1011/claude-starter-kit && claude plugin install starter-kit@claude-starter-kit --scope user` |
-| skill-ecosystem | 0.6.0 | `claude plugin marketplace add MdHashim1011/claude-starter-kit && claude plugin install starter-kit@claude-starter-kit --scope user` |
+| kit-handoff (context gauge) | 0.6.1 | `claude plugin marketplace add MdHashim1011/claude-starter-kit && claude plugin install starter-kit@claude-starter-kit --scope user` |
+| skill-ecosystem | 0.6.1 | `claude plugin marketplace add MdHashim1011/claude-starter-kit && claude plugin install starter-kit@claude-starter-kit --scope user` |
 | find-skills (skills CLI) | latest | `npx skills@latest find <topic>` |
 | Superpowers | 7.0.2 | `claude plugin marketplace add obra/superpowers-marketplace && claude plugin install superpowers@superpowers-marketplace --scope user` |
 | Matt Pocock skills | latest | `claude plugin marketplace add anthropics/claude-plugins-official && claude plugin install mattpocock-skills@claude-plugins-official --scope user  (or: npx skills@latest add mattpocock/skills)` |
@@ -151,7 +151,7 @@ START-HERE.md installs the Lean set by default and offers Full as an opt-in. Eve
 | omnitrix | 0.8.21 | `npm install -g https://github.com/MdHashim1011/omnitrix/releases/latest/download/omnitrix.tgz && omnitrix init && omnitrix setup-claude` |
 | ccusage | latest | `npx ccusage@latest` |
 | Built-in /compact and /clear | built-in | `built into Claude Code` |
-| Kit routing | 0.6.0 | `claude plugin marketplace add MdHashim1011/claude-starter-kit && claude plugin install starter-kit@claude-starter-kit --scope user` |
+| Kit routing | 0.6.1 | `claude plugin marketplace add MdHashim1011/claude-starter-kit && claude plugin install starter-kit@claude-starter-kit --scope user` |
 | last30days | 4.9.0 | `claude plugin marketplace add mvanhorn/last30days-skill && claude plugin install last30days@last30days-skill --scope user` |
 | Agent Reach | latest | `ask Claude to install it from github.com/Panniantong/Agent-Reach after reading docs/install.md; do not use the PyPI package of the same name` |
 | Keep your session history | built-in | `set "cleanupPeriodDays": 3650 in ~/.claude/settings.json (never 0)` |

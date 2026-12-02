@@ -11,9 +11,11 @@ Tool modes (used by the kit-handoff skill):
   search <chat.jsonl> <words...>    matching lines from a chat file, without reading it whole
 
 Settings (environment variables, for example in ~/.claude/settings.json "env"):
-  KIT_WARN_TOKENS (default 100000)     start warning at this many context tokens
-  KIT_HANDOFF_TOKENS (default 130000)  hand off at this many context tokens
-  KIT_CONTEXT_WINDOW                   compaction point in tokens, if you know it
+  KIT_WARN_TOKENS (default 100000)     start warning once the chat has grown this many tokens
+  KIT_HANDOFF_TOKENS (default 130000)  hand off once the chat has grown this many tokens
+  KIT_CONTEXT_WINDOW                   context window in tokens, if you know it (adds a safety cap)
+The gauge counts growth since the chat's first reply (or since the last compaction), so a heavy
+setup (many skills, plugins and MCP servers) does not use up the budget before any work starts.
   KIT_BLOCK_AUTOCOMPACT=1              strict mode: block automatic compaction
 """
 import json
@@ -45,43 +47,63 @@ def emit(event, text):
     print(json.dumps({"hookSpecificOutput": {"hookEventName": event, "additionalContext": text}}))
 
 
-def tail_lines(path, max_bytes=4_000_000):
-    with open(path, "rb") as f:
-        f.seek(0, 2)
-        size = f.tell()
-        f.seek(max(0, size - max_bytes))
-        data = f.read().decode("utf-8", "replace")
-    lines = data.splitlines()
-    return lines[1:] if size > max_bytes else lines
+def usage_tokens(e):
+    """Context tokens of one main-chat assistant entry, or None."""
+    if e.get("type") != "assistant" or e.get("isSidechain"):
+        return None
+    u = (e.get("message") or {}).get("usage")
+    if not u:
+        return None
+    tokens = sum(int(u.get(k) or 0) for k in ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens"))
+    return tokens or None  # Claude Code's "<synthetic>" replies (errors, interrupts) report zero usage
 
 
 def context_usage(transcript):
-    """Return (tokens in context, model) from the newest main-chat assistant turn."""
+    """Return (baseline, used, model) for the chat.
+
+    baseline: context tokens of the first assistant reply (or the first after the latest compaction),
+    which is the fixed setup cost: system prompt, skills, plugins, MCP instructions.
+    used: context tokens of the newest main-chat assistant reply.
+    """
+    baseline = used = None
+    model = ""
     try:
-        lines = tail_lines(transcript)
+        f = open(transcript, "rb")
     except (OSError, TypeError):
-        return None, ""
-    for line in reversed(lines):
-        try:
-            e = json.loads(line)
-        except ValueError:
-            continue
-        if e.get("type") != "assistant" or e.get("isSidechain"):
-            continue
-        m = e.get("message") or {}
-        u = m.get("usage")
-        if not u:
-            continue
-        used = sum(int(u.get(k) or 0) for k in ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens"))
-        return used, m.get("model", "") or ""
-    return None, ""
+        return None, None, ""
+    with f:
+        for raw in f:
+            if b"compact_boundary" in raw:
+                try:
+                    e = json.loads(raw)
+                except ValueError:
+                    continue
+                if e.get("subtype") == "compact_boundary":
+                    baseline = None
+                continue
+            if b'"usage"' not in raw or b'"assistant"' not in raw:
+                continue
+            try:
+                e = json.loads(raw)
+            except ValueError:
+                continue
+            tokens = usage_tokens(e)
+            if tokens is None:
+                continue
+            if baseline is None:
+                baseline = tokens
+            used = tokens
+            model = (e.get("message") or {}).get("model", "") or model
+    return baseline, used, model
 
 
-def window_for(model, used):
+def known_window(model, used):
+    """The context window when it can be told for sure, else None."""
     if os.environ.get("KIT_CONTEXT_WINDOW"):
-        return env_int("KIT_CONTEXT_WINDOW", 200000)
-    window = 1_000_000 if "[1m]" in model else 200_000
-    return 1_000_000 if used and used > window else window
+        return env_int("KIT_CONTEXT_WINDOW", 200000) or None
+    if "[1m]" in model or (used or 0) > 200_000:
+        return 1_000_000
+    return None
 
 
 def handoff_path(cwd):
@@ -89,20 +111,26 @@ def handoff_path(cwd):
 
 
 def hook_prompt(data):
-    used, model = context_usage(data.get("transcript_path"))
+    baseline, used, model = context_usage(data.get("transcript_path"))
     if used is None:
         return
-    window = window_for(model, used)
-    warn = min(env_int("KIT_WARN_TOKENS", 100000), int(window * 0.60))
-    hand = min(env_int("KIT_HANDOFF_TOKENS", 130000), int(window * 0.75))
-    pct = round(100 * used / hand)  # 100% = time to hand off
-    gauge = f"[kit] Context {pct}% of the handoff point ({used // 1000}K tokens)."
+    grown = max(0, used - baseline)
+    warn = env_int("KIT_WARN_TOKENS", 100000)
+    hand = env_int("KIT_HANDOFF_TOKENS", 130000)
+    window = known_window(model, used)
+    if window:  # never let the handoff land past the point where Claude Code compacts
+        warn = min(warn, max(1, int(window * 0.60) - baseline))
+        hand = min(hand, max(1, int(window * 0.75) - baseline))
+    hand = max(1, hand)
+    pct = round(100 * grown / hand)  # 100% = time to hand off
+    gauge = (f"[kit] Context {pct}% of the handoff point (chat grew {grown // 1000}K tokens since its first reply; "
+             f"{used // 1000}K in total).")
     chat = data.get("transcript_path", "")
-    if used >= hand:
+    if grown >= hand:
         emit("UserPromptSubmit", gauge + " Time to hand off. Do not start new work. Use the kit-handoff skill now: "
              "finish and verify .claude/handoff/HANDOFF.md, then give the user the line to paste into a new chat. "
              f"This chat's file: {chat}. Exception: the user's message is a tiny follow-up you can finish in one short reply.")
-    elif used >= warn:
+    elif grown >= warn:
         emit("UserPromptSubmit", gauge + " Handoff soon. Finish the current step, bring .claude/handoff/HANDOFF.md up to "
              "date now (kit-handoff skill, update mode), and tell the user in one line that a fresh chat is coming. "
              f"End your reply with 'Context {pct}%'. This chat's file: {chat}")

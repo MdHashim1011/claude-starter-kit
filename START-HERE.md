@@ -77,7 +77,7 @@ Remind me to restart Claude Code.
 ## After setup
 
 - Long chats hand off on their own. Each reply ends with a context level, and when it is time, Claude writes `.claude/handoff/HANDOFF.md` and gives you one line to paste into a new chat.
-- The handoff comes at about 130K tokens, even on models with a 1M window, because every message sends the whole chat again. To change that, set `KIT_HANDOFF_TOKENS` and `KIT_WARN_TOKENS` under `"env"` in `~/.claude/settings.json`. To turn off automatic compaction completely, add `"KIT_BLOCK_AUTOCOMPACT": "1"` there too.
+- The handoff comes once a chat has grown about 130K tokens since its first reply, even on models with a 1M window, because every message sends the whole chat again. The fixed setup (system prompt, skills, plugins and MCP instructions) is not counted, so a heavy setup does not use up the budget. To change the levels, set `KIT_HANDOFF_TOKENS` and `KIT_WARN_TOKENS` under `"env"` in `~/.claude/settings.json`. On a 200K window with a heavy setup, also set `"KIT_CONTEXT_WINDOW": "200000"` there, so the handoff comes before automatic compaction. To turn off automatic compaction completely, add `"KIT_BLOCK_AUTOCOMPACT": "1"` there too.
 - To start a new project, just describe it. `project-preflight` asks what it needs to know, picks the skills that project needs and waits for your go-ahead.
 - Each task ends with one line such as `Skills: kit-build, Ponytail · skipped: kit-design (no UI)`, so you can see which skills ran.
 - Re-run the prompt any time to update everything. Items already current are left alone.
