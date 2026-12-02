@@ -41,7 +41,7 @@ START-HERE.md installs the Lean set by default and offers Full as an opt-in. Eve
 | Area | Name | Profile | Weight per session | What it does | Use when | Skip when | License | Cost / privacy | Note |
 |---|---|---|---|---|---|---|---|---|---|
 | Tokens & routing | [RTK (Rust Token Killer)](https://github.com/rtk-ai/rtk) | lean | none: command hook, saves tokens | Filters noisy command output (git, tests, builds, logs) before Claude reads it. | every session with shell commands | — | Apache-2.0 | free, local; adds a command hook | Claims 60-90% savings on common commands; run 'rtk gain' to see yours. Install from rtk-ai only: another crate is also named rtk. |
-| Tokens & routing | [Graphify](https://github.com/Graphify-Labs/graphify) | full | light: 1 skill | Turns a codebase or documents into a knowledge graph, so Claude reads a map instead of every file. | medium or large codebases | small projects | Apache-2.0 | free, local |  |
+| Tokens & routing | [Graphify](https://github.com/Graphify-Labs/graphify) | full | light: 1 skill | Turns a codebase or documents into a knowledge graph, so Claude reads a map instead of every file. | medium or large codebases | small projects | Apache-2.0 | free, local | Install the CLI (uv tool install graphifyy). The Claude plugin form, new in 0.9.125, adds hooks on every Read, Glob, Grep and Bash call. |
 | Tokens & routing | [omnitrix](https://github.com/MdHashim1011/omnitrix) | full | light: MCP tools | Lets Claude hand bulk work (drafts, tests, reading) to other AI accounts you already pay for, then checks and rates the results. | you have other AI accounts or local models | you only use Claude | Apache-2.0 | free; uses your own accounts' quotas | By the kit's author. Early version: local models need a GPU that fits them. |
 | Tokens & routing | [ccusage](https://github.com/ccusage/ccusage) | lean | none | Shows your Claude Code token and cost use from local logs, by day, session or model. | checking where credits go | — | MIT | free, local, no network |  |
 | Tokens & routing | [Built-in /compact and /clear](https://code.claude.com/docs) | lean | light | Shrink or reset the conversation context. | long sessions; switching to an unrelated task | — | — | free |  |
@@ -83,7 +83,7 @@ START-HERE.md installs the Lean set by default and offers Full as an opt-in. Eve
 | Area | Name | Profile | Weight per session | What it does | Use when | Skip when | License | Cost / privacy | Note |
 |---|---|---|---|---|---|---|---|---|---|
 | Security | [Cloudflare security-audit](https://github.com/cloudflare/security-audit-skill) | ask | light | Full multi-phase audit with machine-readable findings. | formal audits of a whole codebase | quick reviews (kit-security) | MIT | free, local |  |
-| GitHub | [GitHub MCP server](https://github.com/github/github-mcp-server) | ask | light | GitHub API as MCP tools. | you prefer MCP tools over gh | gh already covers it | MIT | needs GitHub sign-in |  |
+| GitHub | [GitHub MCP server](https://github.com/github/github-mcp-server) | ask | light | GitHub API as MCP tools. | you prefer MCP tools over gh | gh already covers it | MIT | needs GitHub sign-in | 2.3.0 adds tools that change security alerts and asks for confirmation only before deletes. |
 | Writing & publishing | [Humanizer / Stop Slop](https://github.com/blader/humanizer) | ask | light | Earlier AI-pattern checklists. | only if you don't use the MdH Advanced Humanizer | with the MdH Advanced Humanizer installed (same job) | MIT | free | Their ideas are already in the MdH Advanced Humanizer. |
 
 ## Opt-in extras (read the note first)
@@ -144,10 +144,10 @@ START-HERE.md installs the Lean set by default and offers Full as an opt-in. Eve
 | Anthropic document skills (docx, pdf, pptx, xlsx) | e4bb5d96 | `claude plugin marketplace add anthropics/skills && claude plugin install document-skills@anthropic-agent-skills --scope user` |
 | Playwright MCP | 0.0.86 | `claude mcp add playwright -- npx -y @playwright/mcp@latest` |
 | Cloudflare security-audit | c1c8a8c1 | `npx skills add https://github.com/cloudflare/security-audit-skill --skill security-audit` |
-| GitHub MCP server | 2.2.0 | `claude mcp add --transport http github https://api.githubcopilot.com/mcp/` |
+| GitHub MCP server | 2.3.0 | `claude mcp add --transport http github https://api.githubcopilot.com/mcp/` |
 | Humanizer / Stop Slop | latest | `npx skills add blader/humanizer ; npx skills add hardikpandya/stop-slop` |
 | RTK (Rust Token Killer) | 1.3.0 | `winget install rtk-ai.rtk  (macOS: brew install rtk), then rtk init -g` |
-| Graphify | 0.9.118 | `see the repo README` |
+| Graphify | 0.9.125 | `see the repo README` |
 | omnitrix | 0.8.21 | `npm install -g https://github.com/MdHashim1011/omnitrix/releases/latest/download/omnitrix.tgz && omnitrix init && omnitrix setup-claude` |
 | ccusage | latest | `npx ccusage@latest` |
 | Built-in /compact and /clear | built-in | `built into Claude Code` |

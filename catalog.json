@@ -485,7 +485,7 @@
       "upstream": {
         "repo": "Nutlope/hallmark",
         "kind": "commit",
-        "pinned": "4f6a46c6dc325d40ab268c93e25c7b96676ebccd"
+        "pinned": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92"
       },
       "pin": "2.0.0",
       "profile": "ask",
@@ -680,16 +680,16 @@
       "skip_when": "gh already covers it",
       "install": "claude mcp add --transport http github https://api.githubcopilot.com/mcp/",
       "source": "https://github.com/github/github-mcp-server",
-      "reviewed": "2.2.0",
+      "reviewed": "2.3.0",
       "license": "MIT",
       "cost_privacy": "needs GitHub sign-in",
-      "note": "",
+      "note": "2.3.0 adds tools that change security alerts and asks for confirmation only before deletes.",
       "upstream": {
         "repo": "github/github-mcp-server",
         "kind": "release",
-        "pinned": "2.2.0"
+        "pinned": "2.3.0"
       },
-      "pin": "2.2.0",
+      "pin": "2.3.0",
       "profile": "ask",
       "weight": "light"
     },
@@ -741,16 +741,16 @@
       "skip_when": "small projects",
       "install": "see the repo README",
       "source": "https://github.com/Graphify-Labs/graphify",
-      "reviewed": "0.9.118",
+      "reviewed": "0.9.125",
       "license": "Apache-2.0",
       "cost_privacy": "free, local",
-      "note": "",
+      "note": "Install the CLI (uv tool install graphifyy). The Claude plugin form, new in 0.9.125, adds hooks on every Read, Glob, Grep and Bash call.",
       "upstream": {
         "repo": "Graphify-Labs/graphify",
         "kind": "release",
-        "pinned": "0.9.118"
+        "pinned": "0.9.125"
       },
-      "pin": "0.9.118",
+      "pin": "0.9.125",
       "profile": "full",
       "weight": "light: 1 skill"
     },

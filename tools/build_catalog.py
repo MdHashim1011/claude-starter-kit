@@ -112,7 +112,7 @@ ITEMS = [
  ("Security", "Cloudflare security-audit", "optional", "Full multi-phase audit with machine-readable findings.", "formal audits of a whole codebase", "quick reviews (kit-security)",
   "npx skills add https://github.com/cloudflare/security-audit-skill --skill security-audit", "https://github.com/cloudflare/security-audit-skill", "c1c8a8c1", "MIT", "free, local", ""),
  ("GitHub", "GitHub MCP server", "optional", "GitHub API as MCP tools.", "you prefer MCP tools over gh", "gh already covers it",
-  "claude mcp add --transport http github https://api.githubcopilot.com/mcp/", "https://github.com/github/github-mcp-server", "2.2.0", "MIT", "needs GitHub sign-in", ""),
+  "claude mcp add --transport http github https://api.githubcopilot.com/mcp/", "https://github.com/github/github-mcp-server", "2.3.0", "MIT", "needs GitHub sign-in", "2.3.0 adds tools that change security alerts and asks for confirmation only before deletes."),
  ("Writing & publishing", "Humanizer / Stop Slop", "optional", "Earlier AI-pattern checklists.", "only if you don't use the MdH Advanced Humanizer", "with the MdH Advanced Humanizer installed (same job)",
   "npx skills add blader/humanizer ; npx skills add hardikpandya/stop-slop", "https://github.com/blader/humanizer", "latest", "MIT", "free", "Their ideas are already in the MdH Advanced Humanizer."),
  # ---------- credit savers ----------
@@ -120,7 +120,7 @@ ITEMS = [
   "every session with shell commands", "—", "winget install rtk-ai.rtk  (macOS: brew install rtk), then rtk init -g",
   "https://github.com/rtk-ai/rtk", "1.3.0", "Apache-2.0", "free, local; adds a command hook", "Claims 60-90% savings on common commands; run 'rtk gain' to see yours. Install from rtk-ai only: another crate is also named rtk."),
  ("Tokens & routing", "Graphify", "saver", "Turns a codebase or documents into a knowledge graph, so Claude reads a map instead of every file.",
-  "medium or large codebases", "small projects", "see the repo README", "https://github.com/Graphify-Labs/graphify", "0.9.118", "Apache-2.0", "free, local", ""),
+  "medium or large codebases", "small projects", "see the repo README", "https://github.com/Graphify-Labs/graphify", "0.9.125", "Apache-2.0", "free, local", "Install the CLI (uv tool install graphifyy). The Claude plugin form, new in 0.9.125, adds hooks on every Read, Glob, Grep and Bash call."),
  ("Tokens & routing", "omnitrix", "saver", "Lets Claude hand bulk work (drafts, tests, reading) to other AI accounts you already pay for, then checks and rates the results.",
   "you have other AI accounts or local models", "you only use Claude",
   "npm install -g https://github.com/MdHashim1011/omnitrix/releases/latest/download/omnitrix.tgz && omnitrix init && omnitrix setup-claude",
@@ -200,10 +200,10 @@ UPSTREAM = {
  "OSV-Scanner": ("google/osv-scanner", "release", "2.7.1"),
  "Impeccable": ("pbakaus/impeccable", "commit", None),  # releases mix skill-v* and engine-v* tags
  "UI/UX Pro Max": ("nextlevelbuilder/ui-ux-pro-max-skill", "release", "2.15.0"),
- "Hallmark": ("Nutlope/hallmark", "commit", "4f6a46c6dc325d40ab268c93e25c7b96676ebccd"),  # no GitHub releases
+ "Hallmark": ("Nutlope/hallmark", "commit", "04977e15f3dfd6ee4b74c887dac3eb52665d6c92"),  # no GitHub releases
  "Playwright MCP": ("microsoft/playwright-mcp", "release", "0.0.86"),
- "Graphify": ("Graphify-Labs/graphify", "release", "0.9.118"),
- "GitHub MCP server": ("github/github-mcp-server", "release", "2.2.0"),
+ "Graphify": ("Graphify-Labs/graphify", "release", "0.9.125"),
+ "GitHub MCP server": ("github/github-mcp-server", "release", "2.3.0"),
  "Matt Pocock skills": ("mattpocock/skills", "commit", None),
  "I have ADHD (i-have-adhd)": ("ayghri/i-have-adhd", "commit", None),
  "RTK (Rust Token Killer)": ("rtk-ai/rtk", "release", "1.3.0"),
