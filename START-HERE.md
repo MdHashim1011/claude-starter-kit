@@ -19,11 +19,14 @@ Safety rules for this whole setup:
 - Everything in this catalog is free. Never install anything that needs payment.
 - Use the cheapest path that works: no test runs, no benchmarks, no unnecessary
   web searches.
+- "My config folder" below means $CLAUDE_CONFIG_DIR if it is set, otherwise
+  ~/.claude. Use it for every file this setup reads or writes.
 
 Step 1 - Check. Find my OS, Claude Code version, git, gh, Node, Python and uv, and
 list every installed plugin, skill, MCP server and CLI from catalog.json with its
 version. Mark each item: current / older than the latest official release /
-missing. Check latest releases on GitHub.
+missing. Check latest releases on GitHub. Show this as one compact table (name,
+kind, installed version, latest, mark), one row per item.
 Then compare each latest release with the item's "reviewed" version in
 catalog.json. Mark it "reviewed" when they match. Mark it "newer than reviewed"
 when they differ or "reviewed" is "latest", and for those list the changes since
@@ -41,7 +44,8 @@ On my answer, run the catalog commands one by one. If ECC is installed, set its
 hook profile to minimal afterwards by piping {"hook_profile":"minimal"} into
 "claude plugin configure ecc@ecc --values-stdin". For the Elephant/Goldfish
 commands, copy the six claude/commands/eg-*.md files from
-github.com/vshvedov/elephant-goldfish into ~/.claude/commands/ (read them first).
+github.com/vshvedov/elephant-goldfish into the commands folder in my config
+folder (read them first).
 Install omnitrix only if I say I have other AI accounts or local models, then run
 "omnitrix init" so I can see what it found.
 
@@ -56,13 +60,14 @@ secondary account is safer.
 Step 4 - Extras. List the "extra" items (claude-mem, Headroom, Obscura,
 remove-ai-marks) with each one's note, and ask yes or no for each. Install only
 what I approve. Also ask whether to keep my session history longer; on yes, set
-"cleanupPeriodDays": 3650 in ~/.claude/settings.json, changing nothing else.
+"cleanupPeriodDays": 3650 in settings.json in my config folder, changing
+nothing else.
 
-Before changing ~/.claude/CLAUDE.md or ~/.claude/settings.json in any step,
+Before changing CLAUDE.md or settings.json in my config folder in any step,
 copy the file to the same name with ".bak" added, and name the copy in the report.
 
 Step 5 - Rules. Add the contents of KIT-RULES.md to my user CLAUDE.md
-(~/.claude/CLAUDE.md). If a block between the "claude-starter-kit rules" markers
+(CLAUDE.md in my config folder). If a block between the "claude-starter-kit rules" markers
 is already there, replace only that block. Keep everything else unchanged.
 
 Step 6 - Verify. List installed plugins and skills again, run each CLI with
@@ -77,7 +82,7 @@ Remind me to restart Claude Code.
 ## After setup
 
 - Long chats hand off on their own. Each reply ends with a context level, and when it is time, Claude writes `.claude/handoff/HANDOFF.md` and gives you one line to paste into a new chat.
-- The handoff comes once a chat has grown about 130K tokens since its first reply, even on models with a 1M window, because every message sends the whole chat again. The fixed setup (system prompt, skills, plugins and MCP instructions) is not counted, so a heavy setup does not use up the budget. To change the levels, set `KIT_HANDOFF_TOKENS` and `KIT_WARN_TOKENS` under `"env"` in `~/.claude/settings.json`. On a 200K window with a heavy setup, also set `"KIT_CONTEXT_WINDOW": "200000"` there, so the handoff comes before automatic compaction. To turn off automatic compaction completely, add `"KIT_BLOCK_AUTOCOMPACT": "1"` there too.
+- The handoff comes once a chat has grown about 130K tokens since its first reply, even on models with a 1M window, because every message sends the whole chat again. The fixed setup (system prompt, skills, plugins and MCP instructions) is not counted, so a heavy setup does not use up the budget. To change the levels, set `KIT_HANDOFF_TOKENS` and `KIT_WARN_TOKENS` under `"env"` in `settings.json` in your Claude config folder (`$CLAUDE_CONFIG_DIR` if set, otherwise `~/.claude`). On a 200K window with a heavy setup, also set `"KIT_CONTEXT_WINDOW": "200000"` there, so the handoff comes before automatic compaction. To turn off automatic compaction completely, add `"KIT_BLOCK_AUTOCOMPACT": "1"` there too.
 - To start a new project, just describe it. `project-preflight` asks what it needs to know, picks the skills that project needs and waits for your go-ahead.
 - Each task ends with one line such as `Skills: kit-build, Ponytail · skipped: kit-design (no UI)`, so you can see which skills ran.
 - Re-run the prompt any time to update everything. Items already current are left alone.

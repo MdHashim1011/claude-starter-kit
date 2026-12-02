@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.2 (2 December 2026)
+
+- START-HERE now works when `CLAUDE_CONFIG_DIR` points to another config folder. The prompt used to name `~/.claude` in four places, so a setup run with a custom folder could write to the wrong one. It now says "my config folder", which means `$CLAUDE_CONFIG_DIR` if set and `~/.claude` if not.
+- The hooks follow the same rule. With `CLAUDE_CONFIG_DIR` set, a handoff written on this machine was marked untrusted, because the script only looked for chat files under `~/.claude`.
+- Step 1 of START-HERE asks for one compact table, one row per item. The first clean-machine run printed a list that was hard to scan.
+- Unit tests: 23, up from 22.
+- The rules block in KIT-RULES.md has not changed and keeps its v0.6.1 marker.
+
 ## 0.6.1 (2 December 2026)
 
 - The context gauge now counts how much a chat has grown since its first reply, not its total size. The first reply already carries the fixed setup (system prompt, skills, plugins and MCP instructions), which was 88K tokens on one test laptop, so the old count warned from the second message. After a compaction, the count starts again from the next reply.

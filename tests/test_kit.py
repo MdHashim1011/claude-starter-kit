@@ -24,7 +24,8 @@ def load(path, name):
 
 
 def run_hook(mode, payload, home, env=None):
-    e = dict(os.environ, HOME=str(home), USERPROFILE=str(home), **(env or {}))
+    e = {k: v for k, v in os.environ.items() if k != "CLAUDE_CONFIG_DIR"}
+    e.update(HOME=str(home), USERPROFILE=str(home), **(env or {}))
     return subprocess.run([sys.executable, "-I", str(KIT), mode], input=json.dumps(payload),
                           capture_output=True, text=True, encoding="utf-8", env=e, timeout=30)
 
@@ -120,13 +121,24 @@ class GaugeTests(Base):
 
 
 class HandoffPickupTests(Base):
-    def start(self):
-        return context_of(run_hook("hook-start", {"source": "startup", "cwd": str(self.project)}, self.home))
+    def start(self, env=None):
+        return context_of(run_hook("hook-start", {"source": "startup", "cwd": str(self.project)}, self.home, env))
 
     def test_handoff_from_this_machine_is_trusted(self):
         self.write_chat()
         self.write_handoff(self.chat)
         out = self.start()
+        self.assertIn("Read it first", out)
+        self.assertNotIn("untrusted", out)
+
+    def test_handoff_in_custom_config_dir_is_trusted(self):
+        custom = Path(self.tmp.name) / "custom-config"
+        self.chat = custom / "projects" / "demo" / "chat.jsonl"
+        self.chat.parent.mkdir(parents=True)
+        self.write_chat()
+        self.write_handoff(self.chat)
+        self.assertIn("untrusted", self.start())
+        out = self.start({"CLAUDE_CONFIG_DIR": str(custom)})
         self.assertIn("Read it first", out)
         self.assertNotIn("untrusted", out)
 

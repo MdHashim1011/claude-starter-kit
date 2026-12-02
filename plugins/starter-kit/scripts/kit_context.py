@@ -10,7 +10,7 @@ Tool modes (used by the kit-handoff skill):
   user-messages <chat.jsonl>        every message the user typed, numbered
   search <chat.jsonl> <words...>    matching lines from a chat file, without reading it whole
 
-Settings (environment variables, for example in ~/.claude/settings.json "env"):
+Settings (environment variables, for example in settings.json "env" in the Claude config folder):
   KIT_WARN_TOKENS (default 100000)     start warning once the chat has grown this many tokens
   KIT_HANDOFF_TOKENS (default 130000)  hand off once the chat has grown this many tokens
   KIT_CONTEXT_WINDOW                   context window in tokens, if you know it (adds a safety cap)
@@ -27,6 +27,12 @@ from pathlib import Path
 
 HANDOFF_REL = Path(".claude") / "handoff" / "HANDOFF.md"
 SCRIPT = Path(__file__).resolve()
+
+
+def config_dir():
+    """Claude Code's config folder: $CLAUDE_CONFIG_DIR when set, otherwise ~/.claude."""
+    custom = os.environ.get("CLAUDE_CONFIG_DIR", "").strip()
+    return Path(custom).expanduser() if custom else Path.home() / ".claude"
 
 
 def env_int(name, default):
@@ -139,14 +145,14 @@ def hook_prompt(data):
 
 
 def written_here(text):
-    """True when the handoff names a chat file that exists in this user's ~/.claude folder."""
+    """True when the handoff names a chat file that exists in this user's Claude config folder."""
     m = re.search(r"^Previous chat file:\s*(.+?)\s*$", text, re.M | re.I)
     if not m:
         return False
     chat = Path(m.group(1).strip("`\"'")).expanduser()
     try:
         return (chat.suffix == ".jsonl" and chat.is_file()
-                and (Path.home() / ".claude" / "projects") in chat.resolve().parents)
+                and (config_dir().resolve() / "projects") in chat.resolve().parents)
     except OSError:
         return False
 
@@ -253,7 +259,7 @@ def search(path, words):
 
 def latest(project_dir):
     key = re.sub(r"[^A-Za-z0-9]", "-", str(Path(project_dir).resolve()))
-    folder = Path.home() / ".claude" / "projects" / key
+    folder = config_dir() / "projects" / key
     files = sorted(folder.glob("*.jsonl"), key=lambda p: p.stat().st_mtime, reverse=True)
     print(files[0] if files else f"no chat files in {folder}")
 
