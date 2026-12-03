@@ -78,6 +78,10 @@ Two things drive the bill in Claude Code. Every installed skill adds a little to
 - Long chats hand off before compaction. Each reply shows how full the context is, and the next chat starts from a handoff of about 2,000 tokens instead of the old conversation.
 - Each task ends with a line such as `Skills: kit-build, Ponytail · skipped: kit-design (no UI)`, so you can see what ran. `npx ccusage@latest` shows where your credits went.
 
+<img alt="The end of a real Claude Code reply with the kit installed. Claude added an empty-name check to a small Python function and a test file, then closed with: Skills: kit-build, ponytail, skipped: planning and review (task too small), Context n/a" src="assets/example-run.jpg" width="100%">
+
+A real run from December 2026 on a small demo file. The reply ends with the skills that ran and the ones it skipped, with the reason.
+
 I haven't measured these savings. They follow from how Claude Code bills context, and large benchmark runs would burn many credits for little extra certainty. Run ccusage before and after to see your own numbers.
 
 ## Good to know
