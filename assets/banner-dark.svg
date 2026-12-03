@@ -1,30 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="470" viewBox="0 0 1280 470" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="600" viewBox="0 0 1280 600" role="img" aria-labelledby="t d">
 <title id="t">Claude Starter Kit</title>
-<desc id="d">Six stages of work on one line, each with its lead skill: Plan: Superpowers, Build: kit-build, Design: kit-design, Secure: kit-security, Write: kit-writing, Hand off: kit-handoff. The Design stage is lit to show that only its lead, kit-design, loads. Below it, an example of the line Claude ends each task with: Skills: kit-design &#183; skipped: kit-security, no auth in this change &#183; Context 21%</desc>
-<style>.bg{fill:#0E1920}.ink{fill:#E4ECF0}.muted{fill:#8DA1AC}.rail{stroke:#E4ECF0;stroke-width:4;fill:none}.hair{stroke:#2A3A44;stroke-width:1}.dash{stroke:#8DA1AC;stroke-width:2;stroke-dasharray:5 5;fill:none}.stop{fill:#0E1920;stroke:#E4ECF0;stroke-width:4}.end{fill:#F0B23A;stroke:#E4ECF0;stroke-width:4}.sig{stroke:#F0B23A;stroke-width:4;fill:none}.sans{font-family:-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif}.mono{font-family:ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace}</style>
-<rect class="bg" width="1280" height="470"/>
-<text class="ink sans" x="77" y="112" font-size="60" font-weight="700">Claude Starter Kit</text>
-<text class="muted sans" x="80" y="158" font-size="24">The right skill at each stage of your work. Free, set up with one prompt.</text>
-<path class="rail" d="M94 262H1094"/>
-<circle class="stop" cx="94" cy="262" r="11"/>
-<text class="ink sans" x="80" y="230" font-size="22" font-weight="500">Plan</text>
-<text class="muted mono" x="80" y="310" font-size="20" font-weight="400">Superpowers</text>
-<circle class="stop" cx="294" cy="262" r="11"/>
-<text class="ink sans" x="280" y="230" font-size="22" font-weight="500">Build</text>
-<text class="muted mono" x="280" y="310" font-size="20" font-weight="400">kit-build</text>
-<circle class="end" cx="494" cy="262" r="16"/>
-<text class="ink sans" x="480" y="230" font-size="22" font-weight="700">Design</text>
-<text class="ink mono" x="480" y="310" font-size="20" font-weight="700">kit-design</text>
-<circle class="stop" cx="694" cy="262" r="11"/>
-<text class="ink sans" x="680" y="230" font-size="22" font-weight="500">Secure</text>
-<text class="muted mono" x="680" y="310" font-size="20" font-weight="400">kit-security</text>
-<circle class="stop" cx="894" cy="262" r="11"/>
-<text class="ink sans" x="880" y="230" font-size="22" font-weight="500">Write</text>
-<text class="muted mono" x="880" y="310" font-size="20" font-weight="400">kit-writing</text>
-<circle class="stop" cx="1094" cy="262" r="11"/>
-<text class="ink sans" x="1080" y="230" font-size="22" font-weight="500">Hand off</text>
-<text class="muted mono" x="1080" y="310" font-size="20" font-weight="400">kit-handoff</text>
-<path class="hair" d="M80 346H1200"/>
-<text class="muted sans" x="80" y="390" font-size="20">Each task ends with a line like this one:</text>
-<text class="ink mono" x="80" y="428" font-size="22">Skills: kit-design &#183; skipped: kit-security, no auth in this change &#183; Context 21%</text>
+<desc id="d">A tool cabinet with six drawers, one for each stage of work, each with its lead skill: Plan: Superpowers, Build: kit-build, Design: kit-design, Secure: kit-security, Write: kit-writing, Hand off: kit-handoff. Only the Design drawer is open, holding a card that reads kit-design, to show that only that stage's lead loads. Below it, an example of the line Claude ends each task with: Skills: kit-design &#183; skipped: kit-security, no auth in this change &#183; Context 21%</desc>
+<style>.bg{fill:#0E1920}.ink{fill:#E4ECF0}.muted{fill:#93A6B0}.hair{stroke:#2A3A44;stroke-width:1}.dash{stroke:#93A6B0;stroke-width:1.5;stroke-dasharray:4 5;fill:none}.e{stroke:#8DA1AC;stroke-width:1.4;stroke-linejoin:round}.top{fill:#3A4B56}.front{fill:#2A3943}.side{fill:#1E2B34}.inner{fill:#16212A}.cavity{fill:#050B0F}.sig{fill:#F0B23A}.shadow{fill:#000000;opacity:.10}.tile{fill:#16232B;stroke:#2A3A44;stroke-width:1.5}.tile-lit{fill:#F0B23A}.on-sig{fill:#0E1920}.ic{fill:none;stroke:#E4ECF0;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}.ic-sig{fill:none;stroke:#0E1920;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}.sans{font-family:-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif}.mono{font-family:ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace}</style>
+<rect class="bg" width="1280" height="600"/>
+<text class="ink sans" x="77" y="150" font-size="62" font-weight="700">Claude Starter Kit</text>
+<text class="muted sans" x="80" y="202" font-size="25">The right skill at each stage of your work.</text>
+<text class="muted sans" x="80" y="236" font-size="25">Free, set up with one prompt.</text>
+<rect class="tile" x="80" y="290" width="52" height="52" rx="12"/>
+<path class="ic" transform="translate(92.0 302.0) scale(1.167)" d="M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17M11 6h9M11 12h9M11 18h6"/>
+<rect class="tile" x="150" y="290" width="52" height="52" rx="12"/>
+<path class="ic" transform="translate(162.0 302.0) scale(1.167)" d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>
+<rect class="tile-lit" x="220" y="290" width="52" height="52" rx="12"/>
+<path class="ic-sig" transform="translate(232.0 302.0) scale(1.167)" d="M12 3l6 8-6 10-6-10zM12 21v-7.5M12 10.5a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2z"/>
+<rect class="tile" x="290" y="290" width="52" height="52" rx="12"/>
+<path class="ic" transform="translate(302.0 302.0) scale(1.167)" d="M12 3l8 3v6c0 4.6-3.4 8-8 9-4.6-1-8-4.4-8-9V6zM8.5 12l2.5 2.5 4.5-5"/>
+<rect class="tile" x="360" y="290" width="52" height="52" rx="12"/>
+<path class="ic" transform="translate(372.0 302.0) scale(1.167)" d="M4 20l1-4.5L15.5 5l3.5 3.5L8.5 19zM13.5 7l3.5 3.5M13 20h7"/>
+<rect class="tile" x="430" y="290" width="52" height="52" rx="12"/>
+<path class="ic" transform="translate(442.0 302.0) scale(1.167)" d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5"/>
+<text class="muted sans" x="80" y="380" font-size="19">Six stages, one drawer open: only the lead</text>
+<text class="muted sans" x="80" y="406" font-size="19">for the stage you are in loads.</text>
+<g transform="translate(698.1 363.1) scale(0.7440)">
+<path class="shadow" d="M-3.5 2.0 L372.4 -215.0 L627.0 -68.0 L251.1 149.0Z"/>
+<path class="inner e" d="M15.6 -18.0 L131.6 49.0 L131.6 64.0 L15.6 -3.0Z"/>
+<path class="top e" d="M15.6 -18.0 L358.5 -216.0 L474.6 -149.0 L131.6 49.0Z"/>
+<path class="side e" d="M131.6 49.0 L474.6 -149.0 L474.6 -134.0 L131.6 64.0Z"/>
+<path class="side e" d="M0.0 -262.0 L129.9 -187.0 L129.9 61.0 L0.0 -14.0Z"/>
+<path class="top e" d="M0.0 -262.0 L363.7 -472.0 L493.6 -397.0 L129.9 -187.0Z"/>
+<path class="front e" d="M129.9 -187.0 L493.6 -397.0 L493.6 -149.0 L129.9 61.0Z"/>
+<path class="front e" d="M129.9 -187.0 L493.6 -397.0 L493.6 -391.0 L129.9 -181.0Z"/>
+<g transform="matrix(0.8660 -0.5 0 1 142.0 -62.0)"><rect class="front e" width="124.0" height="102.0" rx="2"/><path class="ic" transform="translate(45.0 12.0) scale(1.417)" d="M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17M11 6h9M11 12h9M11 18h6"/><text class="ink sans" x="62.0" y="72" font-size="21" font-weight="600" text-anchor="middle">Plan</text><rect class="side e" x="41.0" y="79.0" width="42" height="8" rx="4"/></g>
+<g transform="matrix(0.8660 -0.5 0 1 258.1 -129.0)"><rect class="front e" width="124.0" height="102.0" rx="2"/><path class="ic" transform="translate(45.0 12.0) scale(1.417)" d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/><text class="ink sans" x="62.0" y="72" font-size="21" font-weight="600" text-anchor="middle">Build</text><rect class="side e" x="41.0" y="79.0" width="42" height="8" rx="4"/></g>
+<g transform="matrix(0.8660 -0.5 0 1 374.1 -196.0)"><rect class="cavity" width="124.0" height="102.0"/></g>
+<g transform="matrix(0.8660 -0.5 0 1 142.0 -174.0)"><rect class="front e" width="124.0" height="102.0" rx="2"/><path class="ic" transform="translate(45.0 12.0) scale(1.417)" d="M12 3l8 3v6c0 4.6-3.4 8-8 9-4.6-1-8-4.4-8-9V6zM8.5 12l2.5 2.5 4.5-5"/><text class="ink sans" x="62.0" y="72" font-size="21" font-weight="600" text-anchor="middle">Secure</text><rect class="side e" x="41.0" y="79.0" width="42" height="8" rx="4"/></g>
+<g transform="matrix(0.8660 -0.5 0 1 258.1 -241.0)"><rect class="front e" width="124.0" height="102.0" rx="2"/><path class="ic" transform="translate(45.0 12.0) scale(1.417)" d="M4 20l1-4.5L15.5 5l3.5 3.5L8.5 19zM13.5 7l3.5 3.5M13 20h7"/><text class="ink sans" x="62.0" y="72" font-size="21" font-weight="600" text-anchor="middle">Write</text><rect class="side e" x="41.0" y="79.0" width="42" height="8" rx="4"/></g>
+<g transform="matrix(0.8660 -0.5 0 1 374.1 -308.0)"><rect class="front e" width="124.0" height="102.0" rx="2"/><path class="ic" transform="translate(45.0 12.0) scale(1.417)" d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5"/><text class="ink sans" x="62.0" y="72" font-size="21" font-weight="600" text-anchor="middle">Hand off</text><rect class="side e" x="41.0" y="79.0" width="42" height="8" rx="4"/></g>
+<path class="inner e" d="M378.5 -104.5 L477.2 -161.5 L582.8 -100.5 L484.1 -43.5Z"/>
+<path class="side e" d="M474.6 -160.0 L580.2 -99.0 L580.2 -171.0 L474.6 -232.0Z"/>
+<path class="top e" d="M422.8 -204.9 L515.5 -258.4 L517.2 -257.4 L424.6 -203.9Z"/>
+<path class="top e" d="M424.6 -203.9 L517.2 -257.4 L517.2 -133.4 L424.6 -79.9Z"/>
+<g transform="matrix(0.8660 -0.5 0 1 424.6 -203.9)"><rect class="sig" x="0" y="0" width="107.0" height="5"/><text class="ink mono" x="53.5" y="27" font-size="17" font-weight="700" text-anchor="middle">kit-design</text></g>
+<path class="side e" d="M378.5 -176.5 L484.1 -115.5 L484.1 -43.5 L378.5 -104.5Z"/>
+<path class="front e" d="M378.5 -176.5 L381.1 -178.0 L486.7 -117.0 L484.1 -115.5Z"/>
+<path class="side e" d="M484.1 -115.5 L486.7 -117.0 L486.7 -45.0 L484.1 -43.5Z"/>
+<path class="side e" d="M479.8 -135.0 L486.7 -131.0 L486.7 -29.0 L479.8 -33.0Z"/>
+<path class="top e" d="M479.8 -135.0 L587.2 -197.0 L594.1 -193.0 L486.7 -131.0Z"/>
+<path class="sig e" d="M486.7 -131.0 L594.1 -193.0 L594.1 -91.0 L486.7 -29.0Z"/>
+<g transform="matrix(0.8660 -0.5 0 1 486.7 -131.0)"><path class="ic-sig" transform="translate(45.0 12.0) scale(1.417)" d="M12 3l6 8-6 10-6-10zM12 21v-7.5M12 10.5a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2z"/><text class="on-sig sans" x="62.0" y="72" font-size="21" font-weight="600" text-anchor="middle">Design</text><rect class="front e" x="41.0" y="79.0" width="42" height="8" rx="4"/></g>
+</g>
+<path class="hair" d="M80 486H1200"/>
+<text class="muted sans" x="80" y="526" font-size="19">Each task ends with a line like this one:</text>
+<text class="ink mono" x="80" y="562" font-size="21">Skills: kit-design &#183; skipped: kit-security, no auth in this change &#183; Context 21%</text>
 </svg>

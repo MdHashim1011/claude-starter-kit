@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-  <img alt="Claude Starter Kit: six stages of work on one line (plan, build, design, secure, write, hand off), each with its lead skill. The design stage is lit to show that only its lead loads. Below it is an example of the line Claude ends each task with" src="assets/banner-light.svg" width="100%">
+  <img alt="Claude Starter Kit: a tool cabinet with six drawers, one for each stage of work (plan, build, design, secure, write, hand off). Only the design drawer is open, holding a card that reads kit-design, to show that only the lead for the current stage loads. Below it is an example of the line Claude ends each task with" src="assets/banner-light.svg" width="100%">
 </picture>
 
 [![Checks](https://github.com/MdHashim1011/claude-starter-kit/actions/workflows/checks.yml/badge.svg)](https://github.com/MdHashim1011/claude-starter-kit/actions/workflows/checks.yml)
@@ -19,7 +19,7 @@ claude plugin install starter-kit@claude-starter-kit --scope user
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/how-it-works-dark.svg">
-  <img alt="How a task finds its skill: each stage, from a new project to long chats, with its lead skill and, where one exists, the fallback used when the lead isn't installed" src="assets/how-it-works-light.svg" width="100%">
+  <img alt="How a task finds its skill: each stage, from a new project to long chats, with its icon, its lead skill and, where one exists, the fallback used when the lead isn't installed. The design stage is lit" src="assets/how-it-works-light.svg" width="100%">
 </picture>
 
 ## Why I made it
