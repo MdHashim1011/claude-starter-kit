@@ -87,6 +87,26 @@ I haven't measured these savings. They follow from how Claude Code bills context
 - The hooks run on your machine only. They make no network calls and write nothing. A handoff that came from somewhere else waits for your OK. [SECURITY.md](SECURITY.md) has the details.
 - Third-party projects change. A weekly job compares each one with its latest release and opens an issue listing what changed. See [MAINTAINING.md](MAINTAINING.md) and [UPDATES.md](UPDATES.md).
 
+## Questions
+
+**Does it cost anything?**
+No. The kit and everything it installs are free. You still need your own Claude Code access. The kit doesn't change what that costs; it only tries to make each chat use less of it.
+
+**I already have skills installed. Will this clash with them?**
+The setup prompt first checks what you have and skips anything that's already there. The rules name one lead skill per stage, so two skills that do the same job don't both load. If you prefer one of your own skills for a stage, edit that stage's row in the kit's block in `~/.claude/CLAUDE.md`.
+
+**Does it work on macOS and Linux?**
+Yes. Claude Code commands are the same on every system. On Windows the four command-line tools come from winget, and on macOS and Linux from Homebrew; [INSTALL.md](INSTALL.md) lists both. The context hook needs Python 3.8 or newer. Without it, the hook stays quiet and nothing breaks, but you lose the context meter and the handoff reminders.
+
+**Does anything leave my machine?**
+Not from the kit itself. Its hooks make no network calls and write nothing. The third-party items are separate projects. I read each one before listing it, but check its own repository before you install it. [SECURITY.md](SECURITY.md) has the details.
+
+**How do I remove it?**
+[INSTALL.md](INSTALL.md#uninstall) lists every uninstall command and the rules block to delete from `~/.claude/CLAUDE.md`. If setup made `.bak` copies of your files, you can restore those instead.
+
+**Why isn't a skill I like in the kit?**
+Usually because another item already does that job, because it costs money, or because it adds context to every session for little gain. If you think it deserves a place, [suggest it](https://github.com/MdHashim1011/claude-starter-kit/issues/new/choose).
+
 ## Credits
 
 The kit's own skills are original text under the MIT license. The MdH Advanced Humanizer is my own work. Every other project is credited in [NOTICE.md](NOTICE.md) and linked rather than copied.

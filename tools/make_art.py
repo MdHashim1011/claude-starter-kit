@@ -43,10 +43,22 @@ LIT = 2
 REPORT = "Skills: kit-design · skipped: kit-security, no auth in this change · Context 21%"
 
 
+def line(left, rail_y, stage_size, lead_size, step=200, r=11):
+    """The station line: stage names above the rail, lead skills below, the LIT stage in amber."""
+    xs = [left + 14 + i * step for i in range(len(STATIONS))]
+    out = [f'<path class="rail" d="M{xs[0]} {rail_y}H{xs[-1]}"/>']
+    for i, (s, k) in enumerate(STATIONS):
+        x, lit = xs[i], i == LIT
+        out.append(f'<circle class="{"end" if lit else "stop"}" cx="{x}" cy="{rail_y}" r="{r + 5 if lit else r}"/>')
+        out.append(f'<text class="ink sans" x="{x - 14}" y="{rail_y - 32}" font-size="{stage_size}" font-weight="{700 if lit else 500}">{escape(s)}</text>')
+        cls, weight = ("ink", 700) if lit else ("muted", 400)
+        out.append(f'<text class="{cls} mono" x="{x - 14}" y="{rail_y + 28 + lead_size}" font-size="{lead_size}" font-weight="{weight}">{escape(k)}</text>')
+    return out
+
+
 def banner(t):
     w, h, left = 1280, 470, 80
-    rail_y, r = 262, 11
-    xs = [left + 14 + i * 200 for i in range(len(STATIONS))]
+    rail_y = 262
     stage, lead = STATIONS[LIT]
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-labelledby="t d">',
            '<title id="t">Claude Starter Kit</title>',
@@ -58,13 +70,7 @@ def banner(t):
            style(t), f'<rect class="bg" width="{w}" height="{h}"/>',
            f'<text class="ink sans" x="{left - 3}" y="112" font-size="60" font-weight="700">Claude Starter Kit</text>',
            f'<text class="muted sans" x="{left}" y="158" font-size="24">The right skill at each stage of your work. Free, set up with one prompt.</text>',
-           f'<path class="rail" d="M{xs[0]} {rail_y}H{xs[-1]}"/>']
-    for i, (s, k) in enumerate(STATIONS):
-        x, lit = xs[i], i == LIT
-        out.append(f'<circle class="{"end" if lit else "stop"}" cx="{x}" cy="{rail_y}" r="{r + 5 if lit else r}"/>')
-        out.append(f'<text class="ink sans" x="{x - 14}" y="{rail_y - 32}" font-size="22" font-weight="{700 if lit else 500}">{escape(s)}</text>')
-        cls, weight = ("ink", 700) if lit else ("muted", 400)
-        out.append(f'<text class="{cls} mono" x="{x - 14}" y="{rail_y + 48}" font-size="20" font-weight="{weight}">{escape(k)}</text>')
+           ] + line(left, rail_y, 22, 20)
     out += [f'<path class="hair" d="M{left} 346H{w - left}"/>',
             f'<text class="muted sans" x="{left}" y="390" font-size="20">Each task ends with a line like this one:</text>',
             f'<text class="ink mono" x="{left}" y="428" font-size="22">{escape(REPORT)}</text>',
@@ -101,6 +107,20 @@ def diagram(t):
     return "\n".join(out)
 
 
+def social(t):
+    """1280x640 card for GitHub's social preview (Settings > General). Content stays 80px from every edge."""
+    w, h, left = 1280, 640, 80
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">',
+           style(t), f'<rect class="bg" width="{w}" height="{h}"/>',
+           f'<text class="ink sans" x="{left - 4}" y="196" font-size="84" font-weight="700">Claude Starter Kit</text>',
+           f'<text class="muted sans" x="{left}" y="256" font-size="32">The right skill at each stage of your work.</text>',
+           ] + line(left, 404, 26, 22) + [
+           f'<path class="hair" d="M{left} 492H{w - left}"/>',
+           f'<text class="muted sans" x="{left}" y="552" font-size="26">Free, set up with one prompt. MIT license.</text>',
+           "</svg>"]
+    return "\n".join(out)
+
+
 def main():
     d = ROOT / "assets"
     d.mkdir(exist_ok=True)
@@ -108,6 +128,9 @@ def main():
         # ASCII with character references, so no viewer can misread the encoding.
         for stem, svg in (("banner", banner(t)), ("how-it-works", diagram(t))):
             (d / f"{stem}-{name}.svg").write_bytes(svg.encode("ascii", "xmlcharrefreplace") + b"\n")
+    # GitHub's social preview takes PNG only. Render it with Chrome: chrome --headless
+    # --window-size=1280,640 --screenshot=assets/social-preview.png assets/social-preview.svg
+    (d / "social-preview.svg").write_bytes(social(THEMES["light"]).encode("ascii", "xmlcharrefreplace") + b"\n")
     print("wrote", sorted(p.name for p in d.glob("*.svg")))
 
 

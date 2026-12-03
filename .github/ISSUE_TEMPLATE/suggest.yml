@@ -1,0 +1,32 @@
+name: Suggest a skill or tool
+description: Something free that would do a stage's job better than the current lead.
+labels: [enhancement]
+body:
+  - type: input
+    id: link
+    attributes:
+      label: Link to the project
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Stage it helps with
+      options: [New project, Requirements, Planning, Coding, Big codebase, Reviews and launch, Design, Security, Writing, Long chats, Something else]
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it's better
+      description: What it does that the current lead doesn't. A real example from your own work helps most.
+    validations:
+      required: true
+  - type: checkboxes
+    id: free
+    attributes:
+      label: Before you send
+      options:
+        - label: It is free to use, with no paid plan needed for the part that helps.
+          required: true
+        - label: It has an open-source license.
