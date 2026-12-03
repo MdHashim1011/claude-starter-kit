@@ -61,7 +61,10 @@ Step 4 - Extras. List the "extra" items (claude-mem, Headroom, Obscura,
 remove-ai-marks) with each one's note, and ask yes or no for each. Install only
 what I approve. Also ask whether to keep my session history longer; on yes, set
 "cleanupPeriodDays": 3650 in settings.json in my config folder, changing
-nothing else.
+nothing else. Then ask whether Claude should stop adding its own credit to my
+commits and pull requests (the Co-Authored-By line and "Generated with Claude
+Code"); on yes, set "attribution": {"commit": "", "pr": ""} in the same file,
+changing nothing else.
 
 Before changing CLAUDE.md or settings.json in my config folder in any step,
 copy the file to the same name with ".bak" added, and name the copy in the report.

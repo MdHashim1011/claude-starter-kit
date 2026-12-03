@@ -203,5 +203,35 @@ class HygieneTests(unittest.TestCase):
         self.assertEqual(self.th.clean_text("a—b", True), "a - b")
 
 
+class AttributionTests(unittest.TestCase):
+    ca = load(ROOT / "tools" / "check_attribution.py", "check_attribution")
+
+    def test_ai_attribution_lines_found(self):
+        for line in ("Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+                     "co-authored-by: claude <x@example.com>",
+                     "🤖 Generated with [Claude Code](https://claude.com/claude-code)",
+                     "Signed-off-by: bot <noreply@anthropic.com>"):
+            self.assertEqual(self.ca.find_attribution(f"Fix it\n\n{line}\n"), [line])
+
+    def test_ordinary_messages_pass(self):
+        for msg in ("Add Claude Code setup prompt", "Co-Authored-By: Sam <sam@example.com>",
+                    "README: explain claude-code-plugins topic"):
+            self.assertEqual(self.ca.find_attribution(msg), [])
+
+    def test_script_fails_on_attributed_commit(self):
+        with tempfile.TemporaryDirectory() as d:
+            git = ["git", "-C", d, "-c", "user.name=T", "-c", "user.email=t@example.com"]
+            subprocess.run(["git", "init", "-q", d], check=True)
+            subprocess.run(git + ["commit", "-q", "--allow-empty", "-m", "clean"], check=True)
+            run = lambda: subprocess.run([sys.executable, "-I", str(ROOT / "tools" / "check_attribution.py"), d],
+                                         capture_output=True, text=True, encoding="utf-8", timeout=30)
+            self.assertEqual(run().returncode, 0)
+            subprocess.run(git + ["commit", "-q", "--allow-empty", "-m",
+                                  "bad\n\nCo-Authored-By: Claude <noreply@anthropic.com>"], check=True)
+            proc = run()
+            self.assertEqual(proc.returncode, 1)
+            self.assertIn("Co-Authored-By: Claude", proc.stdout)
+
+
 if __name__ == "__main__":
     unittest.main()

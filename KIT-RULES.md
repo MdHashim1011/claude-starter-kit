@@ -1,4 +1,4 @@
-<!-- claude-starter-kit rules v0.6.1 (begin) -->
+<!-- claude-starter-kit rules v0.6.3 (begin) -->
 # Claude Starter Kit rules
 
 Use the right skill at the right stage, and only then. Pick the cheapest path that still gives a high-quality result. If a lead below is not installed, use the fallback in brackets; never install anything without asking.
@@ -34,6 +34,7 @@ Rules:
 - Small task, small process: a one-line fix needs no plan and no review.
 - RTK filters command output automatically; don't paste long logs when a summary or `rtk` output answers the question.
 - Ask one batched round of questions only when an answer would change the result. Otherwise state assumptions and proceed.
+- Commits, PRs and releases carry only the user's name. Add no AI co-author line or "Generated with" credit unless the user asks for one.
 - Verify before saying done. Report only what actually ran.
 - End each task with one short line: `Skills: <used> · skipped: <not needed, why> · Context <N>%` (N comes from the "[kit] Context" line).
 <!-- claude-starter-kit rules (end) -->

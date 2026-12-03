@@ -1,14 +1,16 @@
 # Changelog
 
-## Unreleased
+## 0.6.3 (3 December 2026)
 
-These changes are in the repository but not yet in a plugin release. The plugin itself has not changed since 0.6.2.
+The plugin code is the same as in 0.6.2. This release adds the attribution guard and collects the repository changes made since then.
 
 - README: a new banner and stage diagram in light and dark versions. The banner shows a cabinet with one drawer per stage, and only the Design drawer is open, because only one lead skill loads per stage. Each stage now has its own icon.
 - README: a screenshot of a real run that ends with the `Skills:` line, and a Questions section.
 - Issue forms for bugs and suggestions, a pull request template, and a social preview card. Security reports go through GitHub's private report form.
 - Catalog: GStack added as an opt-in extra. Graphify 0.9.125, GitHub MCP 2.3.0 and Hallmark 04977e1 reviewed.
 - CI actions updated to their Node 24 releases.
+- Attribution guard. START-HERE now asks whether Claude should stop adding its Co-Authored-By line and "Generated with Claude Code" to your commits and pull requests, and sets `attribution` in settings.json on yes. The rules block (now v0.6.3) asks for commits, PRs and releases that carry only your name. A new CI step, `tools/check_attribution.py`, fails when any commit message in this repository credits an AI tool.
+- Unit tests: 26, up from 23.
 
 ## 0.6.2 (2 December 2026)
 
