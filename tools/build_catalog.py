@@ -175,6 +175,12 @@ ITEMS = [
   "privacy cleanup of your own files' metadata", "academic or other work where AI use must be disclosed",
   "same plugin as clean-user-facing-text", "https://github.com/guillaumemeyer/watermarks-remover", "0.7.0", "MIT",
   "needs its local service running", "Not run automatically by the kit."),
+ ("Review & ship", "GStack", "extra", "A small engineering team as slash commands: idea check (/office-hours), plan review, diff review, browser QA (/qa) and PR shipping, plus a guard that stops destructive shell commands.",
+  "shipping web apps where browser QA and a destructive-command guard are worth the weight", "small or non-web projects; if Superpowers and kit-build already cover your planning and review",
+  "claude plugin marketplace add garrytan/gstack && claude plugin install gstack@gstack --scope user, then run /gstack:gstack-setup (needs Git, Bun 1.4.2+, and on Windows Git Bash and Node.js)",
+  "https://github.com/garrytan/gstack", "1.106.5.0", "MIT",
+  "free; telemetry off unless you opt in; the update check and outside reviews (code sent to Codex or Claude under your login) are on by default, each turns off with one setting",
+  "Setup clones the 86 MiB repo, builds tools with Bun, downloads Playwright Chromium and registers 12 hooks in your settings.json. Its planning overlaps Superpowers: pick one lead per stage."),
  # ---------- avoid ----------
  ("Security", "TruffleHog (default use)", "avoid", "Secret scanner that checks found secrets against live services.", "—", "—", "—",
   "https://github.com/trufflesecurity/trufflehog", "—", "AGPL-3.0", "sends found secrets to providers", "gitleaks does the job offline."),
@@ -218,6 +224,7 @@ UPSTREAM = {
  "Caveman": ("JuliusBrussee/caveman", "release", None),
  "Headroom": ("headroomlabs-ai/headroom", "release", None),
  "Obscura": ("h4ckf0r0day/obscura", "release", None),
+ "GStack": ("garrytan/gstack", "release", "1.106.5.0"),
 }
 
 # Lean is the default install. Everything else in core/saver is "full" (opt-in, heavier).
@@ -234,7 +241,8 @@ WEIGHT = {"ECC (minimal hook mode)": "very heavy: ~412 skills, 71 agents", "Matt
           "Karpathy guidelines": "light: 1 skill", "watermarks-remover: clean-user-facing-text": "light: 2 skills + write hook",
           "RTK (Rust Token Killer)": "none: command hook, saves tokens", "ccusage": "none", "gitleaks": "none", "OSV-Scanner": "none",
           "GitHub CLI (gh)": "none", "Context7": "light: MCP tools", "omnitrix": "light: MCP tools", "Graphify": "light: 1 skill",
-          "Elephant/Goldfish commands": "none until called", "find-skills (skills CLI)": "none"}
+          "Elephant/Goldfish commands": "none until called", "find-skills (skills CLI)": "none",
+          "GStack": "very heavy: 63 skills + 12 hooks"}
 
 KEYS = ["category", "name", "tier", "what", "use_when", "skip_when", "install", "source", "reviewed", "license", "cost_privacy", "note"]
 

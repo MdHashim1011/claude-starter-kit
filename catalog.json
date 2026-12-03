@@ -1038,6 +1038,28 @@
       "weight": "light"
     },
     {
+      "category": "Review & ship",
+      "name": "GStack",
+      "tier": "extra",
+      "what": "A small engineering team as slash commands: idea check (/office-hours), plan review, diff review, browser QA (/qa) and PR shipping, plus a guard that stops destructive shell commands.",
+      "use_when": "shipping web apps where browser QA and a destructive-command guard are worth the weight",
+      "skip_when": "small or non-web projects; if Superpowers and kit-build already cover your planning and review",
+      "install": "claude plugin marketplace add garrytan/gstack && claude plugin install gstack@gstack --scope user, then run /gstack:gstack-setup (needs Git, Bun 1.4.2+, and on Windows Git Bash and Node.js)",
+      "source": "https://github.com/garrytan/gstack",
+      "reviewed": "1.106.5.0",
+      "license": "MIT",
+      "cost_privacy": "free; telemetry off unless you opt in; the update check and outside reviews (code sent to Codex or Claude under your login) are on by default, each turns off with one setting",
+      "note": "Setup clones the 86 MiB repo, builds tools with Bun, downloads Playwright Chromium and registers 12 hooks in your settings.json. Its planning overlaps Superpowers: pick one lead per stage.",
+      "upstream": {
+        "repo": "garrytan/gstack",
+        "kind": "release",
+        "pinned": "1.106.5.0"
+      },
+      "pin": "1.106.5.0",
+      "profile": "ask",
+      "weight": "very heavy: 63 skills + 12 hooks"
+    },
+    {
       "category": "Security",
       "name": "TruffleHog (default use)",
       "tier": "avoid",
