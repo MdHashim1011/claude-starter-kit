@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="470" viewBox="0 0 1280 470" role="img" aria-labelledby="t d">
+<title id="t">Claude Starter Kit</title>
+<desc id="d">Six stages of work on one line, each with its lead skill: Plan: Superpowers, Build: kit-build, Design: kit-design, Secure: kit-security, Write: kit-writing, Hand off: kit-handoff. The Design stage is lit to show that only its lead, kit-design, loads. Below it, an example of the line Claude ends each task with: Skills: kit-design &#183; skipped: kit-security, no auth in this change &#183; Context 21%</desc>
+<style>.bg{fill:#0E1920}.ink{fill:#E4ECF0}.muted{fill:#8DA1AC}.rail{stroke:#E4ECF0;stroke-width:4;fill:none}.hair{stroke:#2A3A44;stroke-width:1}.dash{stroke:#8DA1AC;stroke-width:2;stroke-dasharray:5 5;fill:none}.stop{fill:#0E1920;stroke:#E4ECF0;stroke-width:4}.end{fill:#F0B23A;stroke:#E4ECF0;stroke-width:4}.sig{stroke:#F0B23A;stroke-width:4;fill:none}.sans{font-family:-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif}.mono{font-family:ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace}</style>
+<rect class="bg" width="1280" height="470"/>
+<text class="ink sans" x="77" y="112" font-size="60" font-weight="700">Claude Starter Kit</text>
+<text class="muted sans" x="80" y="158" font-size="24">The right skill at each stage of your work. Free, set up with one prompt.</text>
+<path class="rail" d="M94 262H1094"/>
+<circle class="stop" cx="94" cy="262" r="11"/>
+<text class="ink sans" x="80" y="230" font-size="22" font-weight="500">Plan</text>
+<text class="muted mono" x="80" y="310" font-size="20" font-weight="400">Superpowers</text>
+<circle class="stop" cx="294" cy="262" r="11"/>
+<text class="ink sans" x="280" y="230" font-size="22" font-weight="500">Build</text>
+<text class="muted mono" x="280" y="310" font-size="20" font-weight="400">kit-build</text>
+<circle class="end" cx="494" cy="262" r="16"/>
+<text class="ink sans" x="480" y="230" font-size="22" font-weight="700">Design</text>
+<text class="ink mono" x="480" y="310" font-size="20" font-weight="700">kit-design</text>
+<circle class="stop" cx="694" cy="262" r="11"/>
+<text class="ink sans" x="680" y="230" font-size="22" font-weight="500">Secure</text>
+<text class="muted mono" x="680" y="310" font-size="20" font-weight="400">kit-security</text>
+<circle class="stop" cx="894" cy="262" r="11"/>
+<text class="ink sans" x="880" y="230" font-size="22" font-weight="500">Write</text>
+<text class="muted mono" x="880" y="310" font-size="20" font-weight="400">kit-writing</text>
+<circle class="stop" cx="1094" cy="262" r="11"/>
+<text class="ink sans" x="1080" y="230" font-size="22" font-weight="500">Hand off</text>
+<text class="muted mono" x="1080" y="310" font-size="20" font-weight="400">kit-handoff</text>
+<path class="hair" d="M80 346H1200"/>
+<text class="muted sans" x="80" y="390" font-size="20">Each task ends with a line like this one:</text>
+<text class="ink mono" x="80" y="428" font-size="22">Skills: kit-design &#183; skipped: kit-security, no auth in this change &#183; Context 21%</text>
+</svg>

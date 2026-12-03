@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="840" viewBox="0 0 1280 840" role="img" aria-labelledby="t d">
+<title id="t">How a task finds its skill</title>
+<desc id="d">New project: project-preflight; Requirements: Matt Pocock skills, fallback superpowers:brainstorming; Planning: Superpowers; Coding: kit-build, Ponytail, Karpathy; Reviews and launch: Agent Skills, /eg-precommit-review, fallback built-in /code-review; Language review: ECC agents, fallback kit-build; Design: kit-design; Security: kit-security, gitleaks, OSV-Scanner; Writing: kit-writing, MdH Humanizer; Long chats: kit-handoff.</desc>
+<style>.bg{fill:#0E1920}.ink{fill:#E4ECF0}.muted{fill:#8DA1AC}.rail{stroke:#E4ECF0;stroke-width:4;fill:none}.hair{stroke:#2A3A44;stroke-width:1}.dash{stroke:#8DA1AC;stroke-width:2;stroke-dasharray:5 5;fill:none}.stop{fill:#0E1920;stroke:#E4ECF0;stroke-width:4}.end{fill:#F0B23A;stroke:#E4ECF0;stroke-width:4}.sig{stroke:#F0B23A;stroke-width:4;fill:none}.sans{font-family:-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif}.mono{font-family:ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace}</style>
+<rect class="bg" width="1280" height="840"/>
+<text class="ink sans" x="80" y="62" font-size="36" font-weight="700">How a task finds its skill</text>
+<text class="muted sans" x="125" y="110" font-size="18">Stage</text>
+<text class="muted sans" x="420" y="110" font-size="18">Lead skill</text>
+<text class="muted sans" x="915" y="110" font-size="18">If the lead isn't installed</text>
+<path class="rail" d="M94 150V708"/>
+<circle class="stop" cx="94" cy="150" r="9"/>
+<text class="ink sans" x="125" y="158" font-size="22" font-weight="600">New project</text>
+<text class="ink mono" x="420" y="157" font-size="19">project-preflight</text>
+<path class="hair" d="M125 181.0H1200"/>
+<circle class="stop" cx="94" cy="212" r="9"/>
+<text class="ink sans" x="125" y="220" font-size="22" font-weight="600">Requirements</text>
+<text class="ink mono" x="420" y="219" font-size="19">Matt Pocock skills</text>
+<path class="dash" d="M845 212H903"/>
+<text class="muted mono" x="915" y="219" font-size="19">superpowers:brainstorming</text>
+<path class="hair" d="M125 243.0H1200"/>
+<circle class="stop" cx="94" cy="274" r="9"/>
+<text class="ink sans" x="125" y="282" font-size="22" font-weight="600">Planning</text>
+<text class="ink mono" x="420" y="281" font-size="19">Superpowers</text>
+<path class="hair" d="M125 305.0H1200"/>
+<circle class="stop" cx="94" cy="336" r="9"/>
+<text class="ink sans" x="125" y="344" font-size="22" font-weight="600">Coding</text>
+<text class="ink mono" x="420" y="343" font-size="19">kit-build, Ponytail, Karpathy</text>
+<path class="hair" d="M125 367.0H1200"/>
+<circle class="stop" cx="94" cy="398" r="9"/>
+<text class="ink sans" x="125" y="406" font-size="22" font-weight="600">Reviews and launch</text>
+<text class="ink mono" x="420" y="405" font-size="19">Agent Skills, /eg-precommit-review</text>
+<path class="dash" d="M845 398H903"/>
+<text class="muted mono" x="915" y="405" font-size="19">built-in /code-review</text>
+<path class="hair" d="M125 429.0H1200"/>
+<circle class="stop" cx="94" cy="460" r="9"/>
+<text class="ink sans" x="125" y="468" font-size="22" font-weight="600">Language review</text>
+<text class="ink mono" x="420" y="467" font-size="19">ECC agents</text>
+<path class="dash" d="M845 460H903"/>
+<text class="muted mono" x="915" y="467" font-size="19">kit-build</text>
+<path class="hair" d="M125 491.0H1200"/>
+<circle class="stop" cx="94" cy="522" r="9"/>
+<text class="ink sans" x="125" y="530" font-size="22" font-weight="600">Design</text>
+<text class="ink mono" x="420" y="529" font-size="19">kit-design</text>
+<path class="hair" d="M125 553.0H1200"/>
+<circle class="stop" cx="94" cy="584" r="9"/>
+<text class="ink sans" x="125" y="592" font-size="22" font-weight="600">Security</text>
+<text class="ink mono" x="420" y="591" font-size="19">kit-security, gitleaks, OSV-Scanner</text>
+<path class="hair" d="M125 615.0H1200"/>
+<circle class="stop" cx="94" cy="646" r="9"/>
+<text class="ink sans" x="125" y="654" font-size="22" font-weight="600">Writing</text>
+<text class="ink mono" x="420" y="653" font-size="19">kit-writing, MdH Humanizer</text>
+<path class="hair" d="M125 677.0H1200"/>
+<circle class="stop" cx="94" cy="708" r="9"/>
+<text class="ink sans" x="125" y="716" font-size="22" font-weight="600">Long chats</text>
+<text class="ink mono" x="420" y="715" font-size="19">kit-handoff</text>
+<text class="muted sans" x="80" y="810" font-size="19">Only the lead for the current stage loads. A dashed line shows the fallback the rules use instead.</text>
+</svg>

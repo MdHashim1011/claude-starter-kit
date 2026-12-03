@@ -1,6 +1,26 @@
-# Claude Starter Kit
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <img alt="Claude Starter Kit: six stages of work on one line (plan, build, design, secure, write, hand off), each with its lead skill. The design stage is lit to show that only its lead loads. Below it is an example of the line Claude ends each task with" src="assets/banner-light.svg" width="100%">
+</picture>
+
+[![Checks](https://github.com/MdHashim1011/claude-starter-kit/actions/workflows/checks.yml/badge.svg)](https://github.com/MdHashim1011/claude-starter-kit/actions/workflows/checks.yml)
+[![Latest release](https://img.shields.io/github/v/release/MdHashim1011/claude-starter-kit)](https://github.com/MdHashim1011/claude-starter-kit/releases)
+[![License: MIT](https://img.shields.io/github/license/MdHashim1011/claude-starter-kit)](LICENSE)
+[![Paid items: none](https://img.shields.io/badge/paid%20items-none-2ea043)](CATALOG.md)
 
 A small, free set of skills for Claude Code, installed with one prompt, plus a few rules that make Claude reach for the right skill at each stage of your work.
+
+**Set it up:** open Claude Code and paste the prompt from [START-HERE.md](START-HERE.md). It shows what it plans to install and waits for your yes. To add only the plugin:
+
+```
+claude plugin marketplace add MdHashim1011/claude-starter-kit
+claude plugin install starter-kit@claude-starter-kit --scope user
+```
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/how-it-works-dark.svg">
+  <img alt="How a task finds its skill: each stage, from a new project to long chats, with its lead skill and, where one exists, the fallback used when the lead isn't installed" src="assets/how-it-works-light.svg" width="100%">
+</picture>
 
 ## Why I made it
 
